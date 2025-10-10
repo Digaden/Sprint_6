@@ -1,6 +1,9 @@
-import os
-import sys
+import pytest
+from selenium import webdriver
 
-ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-if ROOT_DIR not in sys.path:
-    sys.path.insert(0, ROOT_DIR)
+@pytest.fixture(scope="function")
+def driver():
+    driver = webdriver.Firefox()
+    driver.get("https://qa-scooter.praktikum-services.ru/")
+    yield driver
+    driver.quit()
