@@ -2,7 +2,7 @@ from selenium.webdriver.common.by import By
 from base_page import BasePage  
 import allure
 
-class OrderPage(BasePage):  # Изменено для наследования от BasePage
+class OrderPage(BasePage):
     def __init__(self, driver):
         super().__init__(driver)
 
@@ -25,27 +25,27 @@ class OrderPage(BasePage):  # Изменено для наследования �
 
     @allure.step("Filling personal information")
     def fill_personal_info(self, first_name, last_name, address, metro_station, phone):
-        self.driver.find_element(*self.FIRST_NAME).send_keys(first_name)
-        self.driver.find_element(*self.LAST_NAME).send_keys(last_name)
-        self.driver.find_element(*self.ADDRESS).send_keys(address)
-        self.driver.find_element(*self.METRO).send_keys(metro_station)
-        self.driver.find_element(*self.METRO_OPTION).click()
-        self.driver.find_element(*self.PHONE).send_keys(phone)
-        self.driver.find_element(*self.NEXT_BUTTON).click()
+        self.send_keys_to_element(self.FIRST_NAME, first_name)
+        self.send_keys_to_element(self.LAST_NAME, last_name)
+        self.send_keys_to_element(self.ADDRESS, address)
+        self.send_keys_to_element(self.METRO, metro_station)
+        self.click_element(self.METRO_OPTION)
+        self.send_keys_to_element(self.PHONE, phone)
+        self.click_element(self.NEXT_BUTTON)
 
     @allure.step("Filling scooter details")
     def fill_scooter_details(self, delivery_date, comment):
-        self.driver.find_element(*self.DELIVERY_DATE).send_keys(delivery_date)
-        self.driver.find_element(*self.DATE_PICKER_DAY).click()
-        self.driver.find_element(*self.RENTAL_PERIOD).click()
-        self.driver.find_element(*self.PERIOD_OPTION).click()
-        self.driver.find_element(*self.COLOR_BLACK).click()
-        self.driver.find_element(*self.COMMENT).send_keys(comment)
+        self.send_keys_to_element(self.DELIVERY_DATE, delivery_date)
+        self.click_element(self.DATE_PICKER_DAY)
+        self.click_element(self.RENTAL_PERIOD)
+        self.click_element(self.PERIOD_OPTION)
+        self.click_element(self.COLOR_BLACK)
+        self.send_keys_to_element(self.COMMENT, comment)
 
     @allure.step("Submitting the order")
     def submit_order(self):
-        self.driver.find_element(*self.ORDER_SUBMIT).click()
-        self.driver.find_element(*self.CONFIRM_YES).click()
+        self.click_element(self.ORDER_SUBMIT)
+        self.click_element(self.CONFIRM_YES)
 
     @allure.step("Getting the success message")
     def get_success_message(self):
