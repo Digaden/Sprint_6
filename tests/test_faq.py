@@ -1,10 +1,6 @@
 import pytest
 from pages.faq_page import FAQPage
-
-QUESTIONS = [
-    (0, "Сутки — 400 рублей. Оплата курьеру — наличными или картой."),
-    (1, "Можно ли заказать несколько самокатов? — Да, можно.")
-]
+from data import QUESTIONS  # Импорт тестовых данных
 
 class TestFAQ:
     @pytest.mark.parametrize("index,expected", QUESTIONS)
